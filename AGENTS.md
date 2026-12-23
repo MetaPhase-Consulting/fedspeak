@@ -52,7 +52,7 @@ Read this before starting work; update it whenever the user gives new standing g
 - `server.json` (official MCP Registry) and `smithery.yaml` (Smithery) describe the MCP server. Bump `server.json` versions with each release; publishing to either registry is a manual user step.
 - `tests/` — Vitest: `decoder`, `encoder`, `truncate`, `mcp`, `data`, `cli`.
 - `scripts/sync-cli-package.sh` — copies shared sources, data, README, LICENSE into `cli-package/`.
-- `.github/workflows/ci.yml` — lint → typecheck → test → build on Node 22. `dependabot.yml` — one consolidated version-update PR per month (all npm deps in both manifests, patch through major) plus one monthly PR for GitHub Actions. Security advisories are the only exception: those arrive as individual, immediate PRs and should be merged promptly. Do not change this cadence without the user.
+- `.github/workflows/ci.yml` — lint → typecheck → test → build on Node 22. `dependabot.yml` — one Dependabot PR per month, covering GitHub Actions and both npm manifests together (a `monthly` multi-ecosystem group with three entries: Actions, npm `/`, npm `/cli-package`; patch through major). Automatic security fix PRs are turned off in the repository settings, so security fixes arrive in that same monthly PR; if `npm audit` shows an advisory between runs, fix it by hand in a normal PR. Do not change this cadence without the user.
 
 ## Module Format
 
@@ -77,7 +77,7 @@ Files under `src/shared/` use `.js` extensions on relative imports and `with { t
 
 - Feature branches off `dev`; PRs target `dev` (`gh pr create --base dev`). `dev → main` PRs deploy production.
 - Release checklist: bump `version` in `package.json`, `cli-package/package.json`, `public/openapi.json`, and `server.json` (two places); update `MCP_SERVER_INFO.version`; add a `CHANGELOG.md` entry; sync `cli-package`; merge to `main`; tag `vX.Y.Z`; the user publishes `cli-package` under both npm names (agents cannot publish from this machine).
-- CI note: in this repo GitHub Actions has not been firing on `push`/`pull_request`. Until an org admin fixes it, trigger a run with `gh workflow run ci.yml --ref <branch>` and wait for it before calling a PR ready.
+- CI note: `pull_request` runs fire, but `push` runs (including pushes to `dev` after a merge) never have. After pushing to a PR branch, confirm a run started; if not, trigger one with `gh workflow run ci.yml --ref <branch>`, and wait for green before calling a PR ready.
 
 ## PR Review Workflow
 
@@ -102,7 +102,7 @@ Every PR must pass locally and in CI:
 
 - Merge PRs, deploy to `main`, tag releases, or publish to npm.
 - Delete acronym entries or rewrite descriptions in a way that adds opinion.
-- Close Dependabot PRs before the superseding change has merged, or change the monthly consolidated-PR cadence.
+- Change the monthly Dependabot cadence or re-enable automatic security fix PRs. Close stray Dependabot PRs only when the user asks, after bundling them into one PR that supersedes them.
 - Add authentication, telemetry, or any form of user data collection.
 
 ## Maintenance Rule

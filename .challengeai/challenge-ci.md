@@ -40,7 +40,7 @@ answer is written down rather than inferred from workflow files.
 ## In this repository
 
 FedSpeak has exactly two workflows: `ci.yml` (lint, typecheck, test, build —
-on push to `main`/`dev` and PR to `main`) and `dependency-hygiene.yml`
+on push and PR to `main`/`dev`, plus manual dispatch) and `dependency-hygiene.yml`
 (`npm audit` + `npm outdated`, weekly cron + manual dispatch only). That's
 the entire gate list — see `profile.yml`'s `gates` section for the checks/
 advisory split. Against this tool's list of "gates worth having": compile/
@@ -58,12 +58,11 @@ reachable from here.
   — both run under whatever default `GITHUB_TOKEN` permissions the
   organization has set, not a least-privilege grant declared explicitly in
   the workflow file itself.
-- **Action pinning:** `actions/checkout@v4` and `actions/setup-node@v4` are
+- **Action pinning:** `actions/checkout@v7` and `actions/setup-node@v7` are
   pinned to major-version tags, not to a commit SHA — a floating reference
-  that moves as GitHub publishes new `v4` releases, not an immutable pin.
-  Nothing in this repository raises action versions on a schedule (no
-  Dependabot config for GitHub Actions was found; `.github/` has no
-  `dependabot.yml` at all).
+  that moves as GitHub publishes new `v7` releases, not an immutable pin.
+  `.github/dependabot.yml` raises action versions on a schedule: GitHub
+  Actions and both npm manifests share one monthly Dependabot pull request.
 - **Deploy credentials:** CI itself never deploys — no deploy step, no
   secrets referenced in either workflow. Deployment is Netlify's own
   GitHub-App-based auto-deploy (triggered by the push itself, outside GitHub

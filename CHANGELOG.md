@@ -2,6 +2,14 @@
 
 All notable changes to FedSpeak are documented here. Versions follow [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Changed
+- Dependabot now opens a single pull request a month covering GitHub Actions and both npm manifests (`monthly` multi-ecosystem group). Automatic security fix pull requests are off in repository settings, so security fixes arrive in the same monthly pull request.
+
+### Security
+- Dependency bundle replacing twelve open Dependabot pull requests: `@modelcontextprotocol/sdk` 1.32, zod 4.6.7, Vite 8.4, Vitest 5.1, ESLint 10.17, typescript-eslint 8.77, and transitive fixes for hono, `@hono/node-server`, minimatch, cross-spawn, ip-address, body-parser, fast-uri and source-map-js. `npm audit` reports 0 vulnerabilities (was 26).
+
 ## [1.2.0] - 2026-10-02
 
 ### Added
