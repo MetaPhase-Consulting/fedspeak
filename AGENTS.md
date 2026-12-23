@@ -52,7 +52,7 @@ Read this before starting work; update it whenever the user gives new standing g
 - `server.json` (official MCP Registry) and `smithery.yaml` (Smithery) describe the MCP server. Bump `server.json` versions with each release; publishing to either registry is a manual user step.
 - `tests/` — Vitest: `decoder`, `encoder`, `truncate`, `mcp`, `data`, `cli`.
 - `scripts/sync-cli-package.sh` — copies shared sources, data, README, LICENSE into `cli-package/`.
-- `.github/workflows/ci.yml` — lint → typecheck → test → build on Node 22. `dependabot.yml` — one consolidated version-update PR per month (all npm deps in both manifests, patch through major) plus one monthly PR for GitHub Actions. Security advisories are the only exception: those arrive as individual, immediate PRs and should be merged promptly. Do not change this cadence without the user.
+- `.github/workflows/ci.yml` — lint → typecheck → test → build on Node 22. `dependabot.yml` — one Dependabot PR per month, covering GitHub Actions and both npm manifests together (a `monthly` multi-ecosystem group, patch through major). Automatic security fix PRs are turned off in the repository settings, so security fixes arrive in that same monthly PR; if `npm audit` shows an advisory between runs, fix it by hand in a normal PR. Do not change this cadence without the user.
 
 ## Module Format
 
