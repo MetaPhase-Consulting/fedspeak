@@ -25,10 +25,9 @@ updates:
     labels:
       - github_actions
 
+  # The website, API functions, and tests (root package-lock.json).
   - package-ecosystem: npm
-    directories:
-      - "/"
-      - "/cli-package"
+    directory: "/"
     patterns: ["*"]
     multi-ecosystem-group: monthly
     versioning-strategy: increase
@@ -37,3 +36,11 @@ updates:
       # breaks linting, so hold the major until typescript-eslint supports it.
       - dependency-name: typescript
         update-types: ["version-update:semver-major"]
+
+  # The published npm package. No lockfile; its two runtime dependency ranges
+  # should match the root manifest.
+  - package-ecosystem: npm
+    directory: "/cli-package"
+    patterns: ["*"]
+    multi-ecosystem-group: monthly
+    versioning-strategy: increase
