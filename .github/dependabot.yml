@@ -1,35 +1,46 @@
-# Policy: one consolidated version-update PR per month covering every npm
-# dependency in both manifests (patch, minor, and major). Security updates
-# are the only exception: Dependabot opens those individually and immediately
-# when an advisory is published, regardless of this schedule.
+# Dependabot opens one pull request a month, covering every ecosystem below
+# together. Automatic security fix pull requests are turned off in the
+# repository settings, so security fixes arrive in the same monthly pull request.
+#
+# GitHub Actions, the root npm application, and the published cli-package
+# manifest are tracked together.
 version: 2
-updates:
-  - package-ecosystem: npm
-    directories:
-      - /
-      - /cli-package
-    schedule:
-      interval: monthly
-    open-pull-requests-limit: 1
-    target-branch: dev
-    commit-message:
-      prefix: "chore(deps)"
-    groups:
-      monthly-updates:
-        applies-to: version-updates
-        patterns: ["*"]
-        update-types: [patch, minor, major]
 
-  - package-ecosystem: github-actions
-    directory: /
+multi-ecosystem-groups:
+  monthly:
     schedule:
       interval: monthly
-    open-pull-requests-limit: 1
-    target-branch: dev
+      time: "09:00"
+      timezone: America/New_York
     commit-message:
-      prefix: "chore(ci)"
-    groups:
-      monthly-actions:
-        applies-to: version-updates
-        patterns: ["*"]
-        update-types: [patch, minor, major]
+      prefix: chore(deps)
+    labels:
+      - dependencies
+
+updates:
+  - package-ecosystem: github-actions
+    directory: "/"
+    patterns: ["*"]
+    multi-ecosystem-group: monthly
+    labels:
+      - github_actions
+
+  # The website, API functions, and tests (root package-lock.json).
+  - package-ecosystem: npm
+    directory: "/"
+    patterns: ["*"]
+    multi-ecosystem-group: monthly
+    versioning-strategy: increase
+    ignore:
+      # typescript-eslint declares `typescript >=4.8.4 <6.1.0`. Taking TS 6+
+      # breaks linting, so hold the major until typescript-eslint supports it.
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major"]
+
+  # The published npm package. No lockfile; its two runtime dependency ranges
+  # should match the root manifest.
+  - package-ecosystem: npm
+    directory: "/cli-package"
+    patterns: ["*"]
+    multi-ecosystem-group: monthly
+    versioning-strategy: increase
